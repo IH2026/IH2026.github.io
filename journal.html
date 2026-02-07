@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Journal | Ian Hall</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!--
+  ============================================================
+  PRIVATE JOURNAL — Password Protected
+  ============================================================
+
+  🔑 Your current password is: ianhall2026
+
+  To CHANGE the password:
+  1. Pick a new password
+  2. Go to https://emn178.github.io/online-tools/sha256.html
+  3. Enter your new password and copy the SHA-256 hash
+  4. Replace the hash in the EXPECTED_HASH variable below
+
+  ⚠️ Note: This is client-side protection only. A technically
+  savvy person could view-source to read the content. For a
+  static site this is the best we can do without a server.
+  It keeps casual visitors out, which is the goal.
+  ============================================================
+  -->
+
+  <!-- Password Gate -->
+  <div class="journal-gate" id="journal-gate">
+    <div class="journal-gate-inner">
+      <h2>Private Journal</h2>
+      <p>This page is for Ian's eyes only.</p>
+      <p class="error-msg" id="gate-error">Incorrect password. Try again.</p>
+      <input type="password" id="gate-password" placeholder="Enter password" autocomplete="off">
+      <button class="btn btn-primary" id="gate-submit" style="width: 100%;">Unlock</button>
+    </div>
+  </div>
+
+  <!-- Journal Content (hidden until authenticated) -->
+  <div class="journal-content" id="journal-content">
+
+    <header class="site-header scrolled">
+      <nav class="nav-container" aria-label="Main navigation">
+        <a href="index.html" class="nav-logo">Ian Hall</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <div class="page-header">
+        <a href="index.html" class="back-link">← Back to Home</a>
+        <h1 class="page-title">Journal</h1>
+        <p class="page-subtitle">Private thoughts, reflections, and notes to self.</p>
+      </div>
+
+      <!-- Journal Entries -->
+      <article class="post">
+        <p class="post-date">February 7, 2026</p>
+        <h2 class="post-title">First entry</h2>
+        <div class="post-content">
+          <p>This is a private space for me to write freely — reflections on the med school journey, ideas I'm working through, things I want to remember. Nobody else can see this page.</p>
+          <p>To add more entries, just edit this HTML file and add new article blocks above this one.</p>
+        </div>
+      </article>
+
+      <!--
+      ✏️ TO ADD A NEW JOURNAL ENTRY: Copy the template below,
+      paste it ABOVE this comment, and fill in your content.
+
+      <article class="post">
+        <p class="post-date">Month Day, Year</p>
+        <h2 class="post-title">Entry Title</h2>
+        <div class="post-content">
+          <p>Your private thoughts here.</p>
+        </div>
+      </article>
+      -->
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; 2026 Ian Hall &middot; Private</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+  (function() {
+    const EXPECTED_HASH = 'c6eae0e24a1708896a0673d4bad2fe121e127cf043592dcbcaebc3acf654d306';
+
+    const gate = document.getElementById('journal-gate');
+    const content = document.getElementById('journal-content');
+    const passwordInput = document.getElementById('gate-password');
+    const submitBtn = document.getElementById('gate-submit');
+    const errorMsg = document.getElementById('gate-error');
+
+    async function sha256(message) {
+      const msgBuffer = new TextEncoder().encode(message);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function attemptUnlock() {
+      const password = passwordInput.value;
+      const hash = await sha256(password);
+
+      if (hash === EXPECTED_HASH) {
+        gate.classList.add('hidden');
+        content.classList.add('unlocked');
+      } else {
+        errorMsg.classList.add('show');
+        gate.classList.add('shake');
+        setTimeout(() => gate.classList.remove('shake'), 400);
+        passwordInput.value = '';
+        passwordInput.focus();
+      }
+    }
+
+    submitBtn.addEventListener('click', attemptUnlock);
+    passwordInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') attemptUnlock();
+    });
+
+    // Auto-focus password field
+    passwordInput.focus();
+  })();
+  </script>
+</body>
+</html>

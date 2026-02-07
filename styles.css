@@ -569,6 +569,296 @@ ul {
   color: var(--color-text-light);
 }
 
+/* --- Wave Animation --- */
+.wave {
+  display: inline-block;
+  animation: wave 2.5s ease-in-out infinite;
+  transform-origin: 70% 70%;
+}
+
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  30% { transform: rotate(14deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+}
+
+/* --- Hero Currently Line --- */
+.hero-currently {
+  font-size: var(--font-size-small);
+  color: var(--color-accent);
+  margin-bottom: 1.5rem;
+  min-height: 1.4em;
+  font-style: italic;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.hero-currently.show {
+  opacity: 1;
+}
+
+/* --- Headshot Hover --- */
+.headshot {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.headshot:hover {
+  transform: scale(1.05) rotate(2deg);
+  box-shadow: 0 8px 24px rgba(26, 92, 107, 0.2);
+}
+
+/* --- Skill Tag Hover --- */
+.skill-tag {
+  transition: transform var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
+  cursor: default;
+}
+
+.skill-tag:hover {
+  transform: translateY(-2px);
+  background: var(--color-accent);
+  color: var(--color-white);
+  box-shadow: 0 3px 8px rgba(26, 92, 107, 0.2);
+}
+
+/* --- Timeline Pulse (first/current role) --- */
+.timeline-item:first-child::before {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(26, 92, 107, 0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(26, 92, 107, 0); }
+}
+
+/* --- Research Card Hover Upgrade --- */
+.research-card {
+  cursor: default;
+}
+
+/* --- Hobbies Section --- */
+.hobbies-section {
+  background: var(--color-accent-light);
+}
+
+.hobbies-intro {
+  color: var(--color-text-light);
+  margin-bottom: 2rem;
+  max-width: 600px;
+}
+
+.hobbies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 1rem;
+}
+
+.hobby-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.25rem 0.75rem;
+  background: var(--color-white);
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  cursor: default;
+}
+
+.hobby-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(26, 92, 107, 0.12);
+}
+
+.hobby-emoji {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.hobby-label {
+  font-size: var(--font-size-small);
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+/* --- Scroll to Top --- */
+.scroll-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-white);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity var(--transition-fast), visibility var(--transition-fast), transform var(--transition-fast), background var(--transition-fast);
+  z-index: 999;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.scroll-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.scroll-top:hover {
+  background: var(--color-accent-hover);
+  transform: translateY(-2px);
+}
+
+/* --- Blog & Journal Shared Styles --- */
+.page-header {
+  padding-top: calc(var(--nav-height) + 3rem);
+  padding-bottom: 2rem;
+}
+
+.page-title {
+  font-size: var(--font-size-h1);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.page-subtitle {
+  color: var(--color-text-light);
+  font-size: clamp(1rem, 2vw, 1.125rem);
+}
+
+.post {
+  padding: 2.5rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.post:last-child {
+  border-bottom: none;
+}
+
+.post-date {
+  font-size: var(--font-size-small);
+  color: var(--color-accent);
+  margin-bottom: 0.5rem;
+}
+
+.post-title {
+  font-size: var(--font-size-h3);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.post-content p {
+  margin-bottom: 1rem;
+  max-width: 720px;
+  line-height: var(--line-height-body);
+}
+
+.post-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* --- Journal Password Gate --- */
+.journal-gate {
+  position: fixed;
+  inset: 0;
+  background: var(--color-bg);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.journal-gate-inner {
+  text-align: center;
+  max-width: 360px;
+  padding: 0 var(--container-padding);
+}
+
+.journal-gate h2 {
+  font-size: var(--font-size-h2);
+  margin-bottom: 0.5rem;
+}
+
+.journal-gate p {
+  color: var(--color-text-light);
+  margin-bottom: 1.5rem;
+}
+
+.journal-gate input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 6px;
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  margin-bottom: 1rem;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.journal-gate input:focus {
+  border-color: var(--color-accent);
+}
+
+.journal-gate .error-msg {
+  color: #c0392b;
+  font-size: var(--font-size-small);
+  margin-bottom: 1rem;
+  display: none;
+}
+
+.journal-gate .error-msg.show {
+  display: block;
+}
+
+.journal-gate.shake {
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.journal-gate.hidden {
+  display: none;
+}
+
+.journal-content {
+  display: none;
+}
+
+.journal-content.unlocked {
+  display: block;
+}
+
+/* Back link for sub-pages */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: var(--font-size-small);
+  font-weight: 500;
+  color: var(--color-text-light);
+  margin-bottom: 2rem;
+}
+
+.back-link:hover {
+  color: var(--color-accent);
+}
+
 /* --- Scroll Animations --- */
 .fade-in {
   opacity: 0;
